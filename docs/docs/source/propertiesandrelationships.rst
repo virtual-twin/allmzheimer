@@ -111,32 +111,12 @@ Due to the possible issues coming along with using an apostrophe in a node name,
 Drug 
 ----------------------------------------------------------------------------------------------
 
-**Drug** nodes represent drugs listed in the DrugBank which kindly allowed the usage of their database for this project.
-All drugs in the drugbank were added to the neo4j-database. Then they should be connected with the **BiologicalProcess** nodes.
-This connection should be made, if a drug has an effect on a biological process.
-However, currently (20.05.24) this connection does not work. 
-Resolving this issue may require a thorough review of the existing properties.
+Each Drug node represents a DrugBank entry. Its primary identifier is
+``drugbankId``. The import pipeline populates the node properties from
+the reader's own licensed XML download. GO classifier terms are mapped
+to GO identifiers for linking to BiologicalProcess nodes.
 
-**Drug** nodes have the following properties depicted with an example:
-
-
-
-- **<elementId>**: 4:b40f48b9-734d-419a-9c77-dadbfe86adf1:381
-- **<id>**: 381
-- **affectedGoProcess**: integral component of plasma membrane,intracellular,plasma membrane,type I interferon receptor activity,cell surface receptor signaling pathway,cytokine-mediated signaling pathway ...
-- **affectedGoProcessId**: GO:0005886,GO:0061824,GO:0005886,GO:0004905,GO:0007166,GO:0019221 ...
-- **clinicalDescription**: 
-- **description**: Interferon alfa-n1 consists of purified, natural (n is for natural) alpha interferon subtypes, at least two of which are glycosylated. This differs from recombinant alpha interferons, which are individual non-glycosylated proteins produced from individual alpha interferon genes.
-- **drugbankId**: DB00011
-- **indication**: For the treatment of venereal or genital warts caused by the Human Papiloma Virus.
-- **mechanismOfAction**: Interferon alpha binds to type I interferon receptors (IFNAR1 and IFNAR2c) which, upon dimerization, activate two Jak (Janus kinase) tyrosine kinases (Jak1 and Tyk2). These transphosphorylate themselves and phosphorylate the receptors. The phosphorylated INFAR receptors then bind to Stat1 and Stat2 (signal transducers and activators of transcription)which dimerize and activate multiple (~100) immunomodulatory and antiviral proteins. Interferon alpha binds less stably to type I interferon receptors than interferon beta.
-- **name**: Interferon alfa-n1
-- **pharmacodynamics**: Upregulates the expression of MHC I proteins, allowing for increased presentation of peptides derived from viral antigens. This enhances the activation of CD8+ T cells that are the precursors for cytotoxic T lymphocytes (CTLs) and makes the macrophage a better target for CTL-mediated killing. Interferon alpha also induce the synthesis of several key antiviral mediators, including 2'-5' oligoadenylate synthetase (2'-5' A synthetase) and protein kinase R.
-- **promising**: true
-- **reason**: The drug appears to have a specific impact on biological processes related to Alzheimer's disease, such as defense response to virus and cytokine-mediated signaling pathway. These processes are known to be involved in the development and progression of Alzheimer's disease. The drug's ability to modulate these pathways could potentially lead to new therapeutic approaches for treating Alzheimer's.
-- **simpleDescription**: 
-- **therapeuticallySignificant**: 
-
+See ``reprod/datasets/README_datasets.md`` for the required inputs.
 
 .. figure:: /_static/media/drug_and_relations.png
    :alt: Graph containing drugs and corresponding biological processes
